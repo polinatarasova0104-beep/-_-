@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация | Глобус - Туристическая фирма</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Шрифты из гайдлайна -->
+    <link href="https://fonts.googleapis.com/css2?family=Jomolhari&display=swap" rel="stylesheet">
+    <style>
+        /* Настройка шрифтов согласно гайдлайну */
+        * {
+            font-family: 'Jomolhari', serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Jomolhari', serif;
+            font-weight: normal;
+        }
+        
+        .inter-font {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        /* Цвета согласно гайдлайну */
+        :root {
+            --accent-color: #2DCDD3;
+            --main-bg: #FFFFFF;
+            --text-color: #000000;
+        }
+        
+        .btn-primary {
+            background-color: #2DCDD3;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #25b8be;
+        }
+        
+        .bg-globe-primary {
+            background-color: #2DCDD3;
+        }
+        
+        .text-globe-accent {
+            color: #2DCDD3;
+        }
+        
+        .border-globe-accent {
+            border-color: #2DCDD3;
+        }
+        
+        .focus\:ring-globe-accent:focus {
+            --tw-ring-color: rgba(45, 205, 211, 0.5);
+        }
+        
+        /* Анимация для прогресс-бара */
+        .progress-step {
+            transition: all 0.3s ease;
+        }
+        
+        .progress-step.active {
+            background-color: #2DCDD3;
+            color: white;
+        }
+        
+        .progress-step.completed {
+            background-color: #10b981;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-white text-black inter-font">
+    <!-- Навигационная панель -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Логотип и название -->
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-globe-primary flex items-center justify-center">
+                    <i class="fas fa-globe-americas text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-black">ГЛОБУС</span>
+                <span class="text-gray-600 hidden md:inline">Туристическая фирма</span>
+            </div>
+            
+            <!-- Навигационные ссылки -->
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-gray-700 hover:text-globe-accent font-medium">Главная</a>
+                <a href="services.html" class="text-gray-700 hover:text-globe-accent font-medium">Услуги</a>
+                <a href="tours.html" class="text-gray-700 hover:text-globe-accent font-medium">Туры</a>
+                <a href="about.html" class="text-gray-700 hover:text-globe-accent font-medium">О компании</a>
+                <a href="contacts.html" class="text-gray-700 hover:text-globe-accent font-medium">Контакты</a>
+            </div>
+            
+            <!-- Кнопки действий -->
+            <div class="flex items-center space-x-4">
+                <a href="login.html" class="text-globe-accent font-medium hover:text-black hidden md:inline">Вход</a>
+                <a href="index.html" class="bg-gray-100 text-black px-4 py-2 rounded-lg font-medium hover:bg-gray-200 transition duration-200">
+                    <i class="fas fa-home mr-2"></i>На главную
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Прогресс-бар регистрации -->
+    <div class="bg-gray-50 py-4">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex justify-between items-center">
+                    <div class="flex flex-col items-center progress-step active" id="step1">
+                        <div class="w-10 h-10 rounded-full border-2 border-globe-accent bg-globe-primary text-white flex items-center justify-center mb-2">
+                            <span>1</span>
+                        </div>
+                        <span class="text-sm font-medium">Основные данные</span>
+                    </div>
+                    <div class="h-1 flex-1 bg-gray-200 mx-2"></div>
+                    <div class="flex flex-col items-center progress-step" id="step2">
+                        <div class="w-10 h-10 rounded-full border-2 border-gray-300 bg-white text-gray-400 flex items-center justify-center mb-2">
+                            <span>2</span>
+                        </div>
+                        <span class="text-sm font-medium text-gray-500">Контактные данные</span>
+                    </div>
+                    <div class="h-1 flex-1 bg-gray-200 mx-2"></div>
+                    <div class="flex flex-col items-center progress-step" id="step3">
+                        <div class="w-10 h-10 rounded-full border-2 border-gray-300 bg-white text-gray-400 flex items-center justify-center mb-2">
+                            <span>3</span>
+                        </div>
+                        <span class="text-sm font-medium text-gray-500">Пароль и соглашения</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="min-h-screen flex flex-col md:flex-row">
+        <!-- Левая часть с информацией о преимуществах -->
+        <div class="md:w-1/2 bg-gradient-to-br from-blue-50 to-cyan-50 p-8 md:p-12 flex flex-col justify-center">
+            <div class="max-w-lg mx-auto">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Присоединяйтесь к "Глобусу"</h1>
+                <p class="text-xl mb-8 text-gray-700">Создайте аккаунт для доступа ко всем преимуществам нашей туристической платформы</p>
+                
+                <!-- Преимущества регистрации -->
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="bg-globe-primary rounded-full p-3 mr-4">
+                            <i class="fas fa-bolt text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl mb-1">Автоматическое бронирование</h3>
+                            <p class="text-gray-700">Мгновенное создание заявок в CRM системе через API партнеров</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-green-500 rounded-full p-3 mr-4">
+                            <i class="fas fa-history text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl mb-1">История заказов</h3>
+                            <p class="text-gray-700">Все ваши бронирования хранятся в едином профиле для персонализированных предложений</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-purple-500 rounded-full p-3 mr-4">
+                            <i class="fas fa-file-contract text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl mb-1">Электронные документы</h3>
+                            <p class="text-gray-700">Автоматическое оформление договоров и получение документов онлайн</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-orange-500 rounded-full p-3 mr-4">
+                            <i class="fas fa-chart-line text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl mb-1">Персональные скидки</h3>
+                            <p class="text-gray-700">Специальные предложения на основе ваших предпочтений и истории заказов</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-4 bg-white rounded-lg border border-gray-200 shadow-sm">
+                        <h3 class="font-bold text-lg mb-2 text-globe-accent">Единая цифровая платформа</h3>
+                        <p class="text-gray-700">После регистрации вы становитесь частью единой информационной системы "Глобус", где каждый клик автоматизирует процессы бронирования и взаимодействия с партнерами.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правая часть с формой регистрации -->
+        <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+            <div class="max-w-md mx-auto w-full">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-black">Регистрация в системе</h2>
+                    <p class="text-gray-600 mt-2">Заполните данные для создания личного кабинета</p>
+                </div>
+                
+                <!-- Многошаговая форма регистрации -->
+                <form id="registerForm" class="space-y-6">
+                    <!-- Шаг 1: Основные данные -->
+                    <div id="step1Form" class="step-form">
+                        <h3 class="text-xl font-bold mb-4 text-globe-accent">Основные данные</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="firstName" class="block text-gray-700 font-medium mb-2">Имя *</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-user text-gray-400"></i>
+                                    </div>
+                                    <input 
+                                        type="text" 
+                                        id="firstName" 
+                                        name="firstName"
+                                        required
+                                        class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200"
+                                        placeholder="Иван"
+                                    >
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="lastName" class="block text-gray-700 font-medium mb-2">Фамилия *</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-user text-gray-400"></i>
+                                    </div>
+                                    <input 
+                                        type="text" 
+                                        id="lastName" 
+                                        name="lastName"
+                                        required
+                                        class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200"
+                                        placeholder="Иванов"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <label for="birthDate" class="block text-gray-700 font-medium mb-2">Дата рождения *</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-birthday-cake text-gray-400"></i>
+                                </div>
+                                <input 
+                                    type="date" 
+                                    id="birthDate" 
+                                    name="birthDate"
+                                    required
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200"
+                                >
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 flex justify-end">
+                            <button 
+                                type="button"
+                                id="nextStep1"
+                                class="btn-primary text-white font-bold py-3 px-6 rounded-lg hover:shadow-lg transition duration-200"
+                            >
+                                Далее <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Шаг 2: Контактные данные -->
+                    <div id="step2Form" class="step-form hidden">
+                        <h3 class="text-xl font-bold mb-4 text-globe-accent">Контактные данные</h3>
+                        
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 font-medium mb-2">Электронная почта *</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-envelope text-gray-400"></i>
+                                </div>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email"
+                                    required
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200"
+                                    placeholder="ваш_email@example.com"
+                                >
+                            </div>
+                            <p class="text-sm text-gray-500 mt-1">На этот адрес будут приходить уведомления о бронированиях</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="phone" class="block text-gray-700 font-medium mb-2">Телефон *</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-phone text-gray-400"></i>
+                                </div>
+                                <input 
+                                    type="tel" 
+                                    id="phone" 
+                                    name="phone"
+                                    required
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200"
+                                    placeholder="+7 (XXX) XXX-XX-XX"
+                                >
+                            </div>
+                            <p class="text-sm text-gray-500 mt-1">Для экстренных уведомлений и связи с менеджером</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Предпочтительный способ связи</label>
+                            <div class="flex space-x-4">
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" name="contactWhatsApp" class="h-4 w-4 text-globe-accent border-gray-300 rounded">
+                                    <span class="ml-2 text-gray-700">WhatsApp</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" name="contactTelegram" class="h-4 w-4 text-globe-accent border-gray-300 rounded">
+                                    <span class="ml-2 text-gray-700">Telegram</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" name="contactEmail" checked class="h-4 w-4 text-globe-accent border-gray-300 rounded">
+                                    <span class="ml-2 text-gray-700">Email</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 flex justify-between">
+                            <button 
+                                type="button"
+                                id="prevStep2"
+                                class="bg-gray-200 text-gray-800 font-bold py-3 px-6 rounded-lg hover:bg-gray-300 transition duration-200"
+                            >
+                                <i class="fas fa-arrow-left mr-2"></i> Назад
+                            </button>
+                            <button 
+                                type="button"
+                                id="nextStep2"
+                                class="btn-primary text-white font-bold py-3 px-6 rounded-lg hover:shadow-lg transition duration-200"
+                            >
+                                Далее <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Шаг 3: Пароль и соглашения -->
+                    <div id="step3Form" class="step-form hidden">
+                        <h3 class="text-xl font-bold mb-4 text-globe-accent">Пароль и соглашения</h3>
+                        
+                        <div class="mb-4">
+                            <label for="password" class="block text-gray-700 font-medium mb-2">Пароль *</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password"
+                                    required
+                                    minlength="8"
+                                    class="w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200"
+                                    placeholder="Не менее 8 символов"
+                                >
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                    <button type="button" id="togglePassword" class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mt-2 text-sm text-gray-600">
+                                <p id="passwordStrength" class="mb-1">Надежность пароля: <span class="font-medium">Слабый</span></p>
+                                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div id="passwordStrengthBar" class="h-full bg-red-500 w-1/4"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="confirmPassword" class="block text-gray-700 font-medium mb-2">Подтверждение пароля *</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                                <input 
+                                    type="password" 
+                                    id="confirmPassword" 
+                                    name="confirmPassword"
+                                    required
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200"
+                                    placeholder="Повторите пароль"
+                                >
+                            </div>
+                            <p id="passwordMatch" class="text-sm mt-1 hidden"></p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <input 
+                                    type="checkbox" 
+                                    id="terms" 
+                                    name="terms"
+                                    required
+                                    class="h-4 w-4 text-globe-accent border-gray-300 rounded mt-1"
+                                >
+                                <label for="terms" class="ml-2 text-gray-700">
+                                    Я принимаю <a href="#" class="text-globe-accent hover:text-black font-medium">Пользовательское соглашение</a> и соглашаюсь с обработкой персональных данных в соответствии с <a href="#" class="text-globe-accent hover:text-black font-medium">Политикой конфиденциальности</a> *
+                                </label>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <input 
+                                    type="checkbox" 
+                                    id="newsletter" 
+                                    name="newsletter"
+                                    class="h-4 w-4 text-globe-accent border-gray-300 rounded mt-1"
+                                >
+                                <label for="newsletter" class="ml-2 text-gray-700">
+                                    Я хочу получать информацию о специальных предложениях, акциях и новых турах
+                                </label>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <input 
+                                    type="checkbox" 
+                                    id="autoDocuments" 
+                                    name="autoDocuments"
+                                    class="h-4 w-4 text-globe-accent border-gray-300 rounded mt-1"
+                                >
+                                <label for="autoDocuments" class="ml-2 text-gray-700">
+                                    Разрешаю автоматическое оформление договоров и документов в электронном виде
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 flex justify-between">
+                            <button 
+                                type="button"
+                                id="prevStep3"
+                                class="bg-gray-200 text-gray-800 font-bold py-3 px-6 rounded-lg hover:bg-gray-300 transition duration-200"
+                            >
+                                <i class="fas fa-arrow-left mr-2"></i> Назад
+                            </button>
+                            <button 
+                                type="submit"
+                                class="btn-primary text-white font-bold py-3 px-6 rounded-lg hover:shadow-lg transition duration-200"
+                            >
+                                <i class="fas fa-user-plus mr-2"></i> Зарегистрироваться
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                
+                <!-- Альтернативная регистрация -->
+                <div class="mt-10">
+                    <div class="relative my-6">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-4 bg-white text-gray-500">Или зарегистрируйтесь через</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-4">
+                        <button 
+                            type="button"
+                            class="flex items-center justify-center py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-200"
+                        >
+                            <i class="fab fa-vk text-blue-500 mr-2"></i>
+                            <span class="hidden sm:inline">ВКонтакте</span>
+                        </button>
+                        <button 
+                            type="button"
+                            class="flex items-center justify-center py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-200"
+                        >
+                            <i class="fab fa-whatsapp text-green-500 mr-2"></i>
+                            <span class="hidden sm:inline">WhatsApp</span>
+                        </button>
+                        <button 
+                            type="button"
+                            class="flex items-center justify-center py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-200"
+                        >
+                            <i class="fab fa-telegram text-blue-400 mr-2"></i>
+                            <span class="hidden sm:inline">Telegram</span>
+                        </button>
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <p class="text-gray-600">
+                            Уже есть аккаунт? 
+                            <a href="login.html" class="text-globe-accent font-medium hover:text-black">Войдите</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Информация о системе -->
+                <div class="mt-10 p-4 bg-blue-50 rounded-lg border border-blue-100">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-database text-globe-accent text-xl"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium text-black">Единая база данных клиентов</h3>
+                            <div class="mt-2 text-sm text-gray-700">
+                                <p>После регистрации ваш профиль будет создан в единой CRM системе "Глобус", что позволит мгновенно получать персонализированные предложения и автоматически обновлять статусы заказов.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-globe-primary flex items-center justify-center">
+                            <i class="fas fa-globe-americas text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">ГЛОБУС</span>
+                    </div>
+                    <p class="text-gray-400">© 2025 Туристическая фирма "Глобус". Все права защищены.</p>
+                    <p class="text-gray-400 text-sm mt-1">Комплексная организация отдыха для частных клиентов и корпоративных заказчиков</p>
+                </div>
+                
+                <!-- Соцсети согласно Site Map -->
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white" title="ВКонтакте">
+                        <i class="fab fa-vk text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white" title="WhatsApp">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white" title="Telegram">
+                        <i class="fab fa-telegram text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Дополнительная информация -->
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400 text-sm">
+                <p>Туристическая фирма "Глобус" специализируется на формировании и продаже турпакетов (перелет, проживание, трансфер, страховка), а также предоставлении отдельных услуг: бронировании отелей, оформлении виз и продаже авиабилетов.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Текущий шаг регистрации
+        let currentStep = 1;
+        
+        // Элементы формы
+        const step1Form = document.getElementById('step1Form');
+        const step2Form = document.getElementById('step2Form');
+        const step3Form = document.getElementById('step3Form');
+        
+        // Кнопки навигации
+        const nextStep1Btn = document.getElementById('nextStep1');
+        const nextStep2Btn = document.getElementById('nextStep2');
+        const prevStep2Btn = document.getElementById('prevStep2');
+        const prevStep3Btn = document.getElementById('prevStep3');
+        
+        // Прогресс-бар
+        const step1Indicator = document.getElementById('step1');
+        const step2Indicator = document.getElementById('step2');
+        const step3Indicator = document.getElementById('step3');
+        
+        // Функция обновления прогресс-бара
+        function updateProgressBar(step) {
+            // Сброс всех шагов
+            step1Indicator.classList.remove('active', 'completed');
+            step2Indicator.classList.remove('active', 'completed');
+            step3Indicator.classList.remove('active', 'completed');
+            
+            // Установка активного шага
+            if (step >= 1) step1Indicator.classList.add('completed');
+            if (step >= 2) step2Indicator.classList.add('completed');
+            if (step >= 3) step3Indicator.classList.add('completed');
+            
+            // Активный шаг
+            if (step === 1) step1Indicator.classList.add('active');
+            if (step === 2) step2Indicator.classList.add('active');
+            if (step === 3) step3Indicator.classList.add('active');
+        }
+        
+        // Функция перехода к шагу
+        function goToStep(step) {
+            // Скрыть все формы
+            step1Form.classList.add('hidden');
+            step2Form.classList.add('hidden');
+            step3Form.classList.add('hidden');
+            
+            // Показать нужную форму
+            if (step === 1) step1Form.classList.remove('hidden');
+            if (step === 2) step2Form.classList.remove('hidden');
+            if (step === 3) step3Form.classList.remove('hidden');
+            
+            // Обновить текущий шаг
+            currentStep = step;
+            
+            // Обновить прогресс-бар
+            updateProgressBar(step);
+        }
+        
+        // Инициализация
+        updateProgressBar(1);
+        
+        // Обработчики навигации
+        nextStep1Btn.addEventListener('click', function() {
+            // Проверка данных шага 1
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const birthDate = document.getElementById('birthDate').value;
+            
+            if (!firstName || !lastName || !birthDate) {
+                showMessage('Пожалуйста, заполните все обязательные поля', 'error');
+                return;
+            }
+            
+            // Переход к шагу 2
+            goToStep(2);
+        });
+        
+        nextStep2Btn.addEventListener('click', function() {
+            // Проверка данных шага 2
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            
+            if (!email || !phone) {
+                showMessage('Пожалуйста, заполните все обязательные поля', 'error');
+                return;
+            }
+            
+            // Простая валидация email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage('Пожалуйста, введите корректный email адрес', 'error');
+                return;
+            }
+            
+            // Переход к шагу 3
+            goToStep(3);
+        });
+        
+        prevStep2Btn.addEventListener('click', function() {
+            goToStep(1);
+        });
+        
+        prevStep3Btn.addEventListener('click', function() {
+            goToStep(2);
+        });
+        
+        // Переключение видимости пароля
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        // Проверка сложности пароля
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const passwordStrengthBar = document.getElementById('passwordStrengthBar');
+        const passwordStrengthText = document.getElementById('passwordStrength').querySelector('span');
+        const passwordMatchText = document.getElementById('passwordMatch');
+        
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            let strength = 0;
+            
+            // Проверка длины
+            if (password.length >= 8) strength += 25;
+            if (password.length >= 12) strength += 15;
+            
+            // Проверка наличия строчных букв
+            if (/[a-z]/.test(password)) strength += 20;
+            
+            // Проверка наличия заглавных букв
+            if (/[A-Z]/.test(password)) strength += 20;
+            
+            // Проверка наличия цифр
+            if (/[0-9]/.test(password)) strength += 10;
+            
+            // Проверка наличия спецсимволов
+            if (/[^A-Za-z0-9]/.test(password)) strength += 10;
+            
+            // Обновление индикатора
+            passwordStrengthBar.style.width = strength + '%';
+            
+            // Обновление текста
+            if (strength < 40) {
+                passwordStrengthBar.style.backgroundColor = '#ef4444';
+                passwordStrengthText.textContent = 'Слабый';
+            } else if (strength < 70) {
+                passwordStrengthBar.style.backgroundColor = '#f59e0b';
+                passwordStrengthText.textContent = 'Средний';
+            } else {
+                passwordStrengthBar.style.backgroundColor = '#10b981';
+                passwordStrengthText.textContent = 'Надежный';
+            }
+            
+            // Проверка совпадения паролей
+            checkPasswordMatch();
+        });
+        
+        confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+        
+        function checkPasswordMatch() {
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            
+            if (!confirmPassword) {
+                passwordMatchText.classList.add('hidden');
+                return;
+            }
+            
+            if (password === confirmPassword) {
+                passwordMatchText.textContent = 'Пароли совпадают';
+                passwordMatchText.className = 'text-sm mt-1 text-green-600';
+                passwordMatchText.classList.remove('hidden');
+            } else {
+                passwordMatchText.textContent = 'Пароли не совпадают';
+                passwordMatchText.className = 'text-sm mt-1 text-red-600';
+                passwordMatchText.classList.remove('hidden');
+            }
+        }
+        
+        // Обработка формы регистрации
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Проверка данных шага 3
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            
+            if (!password || !confirmPassword) {
+                showMessage('Пожалуйста, заполните все обязательные поля', 'error');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showMessage('Пароль должен содержать не менее 8 символов', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showMessage('Пароли не совпадают', 'error');
+                return;
+            }
+            
+            if (!terms) {
+                showMessage('Необходимо принять пользовательское соглашение', 'error');
+                return;
+            }
+            
+            // Сбор всех данных формы
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                birthDate: document.getElementById('birthDate').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                contactWhatsApp: document.querySelector('input[name="contactWhatsApp"]').checked,
+                contactTelegram: document.querySelector('input[name="contactTelegram"]').checked,
+                contactEmail: document.querySelector('input[name="contactEmail"]').checked,
+                password: password,
+                newsletter: document.getElementById('newsletter').checked,
+                autoDocuments: document.getElementById('autoDocuments').checked,
+                terms: terms
+            };
+            
+            // Эмуляция отправки данных на сервер
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Регистрация...';
+            submitBtn.disabled = true;
+            
+            // Эмуляция задержки сети (имитация создания профиля в CRM)
+            setTimeout(() => {
+                // В реальном приложении здесь был бы запрос к серверу
+                console.log('Данные регистрации для CRM "Глобус":', formData);
+                
+                // Успешная регистрация
+                showMessage('Регистрация успешно завершена! Создается ваш профиль в единой CRM системе...', 'success');
+                
+                // В реальном приложении здесь было бы перенаправление
+                setTimeout(() => {
+                    window.location.href = 'personal-cabinet.html';
+                }, 2000);
+            }, 2500);
+        });
+        
+        // Регистрация через соцсети
+        document.querySelectorAll('button[type="button"]').forEach(btn => {
+            if (btn.textContent.includes('ВКонтакте') || btn.textContent.includes('WhatsApp') || btn.textContent.includes('Telegram')) {
+                btn.addEventListener('click', function() {
+                    const provider = this.textContent.trim() || this.querySelector('i').className.match(/fa-(vk|whatsapp|telegram)/)[1];
+                    showMessage(`Имитация регистрации через ${provider}. Профиль будет создан в единой CRM системе "Глобус".`, 'info');
+                });
+            }
+        });
+        
+        // Функция показа сообщений
+        function showMessage(text, type) {
+            // Удаляем предыдущее сообщение, если есть
+            const existingMessage = document.querySelector('.message-alert');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            // Создаем новое сообщение
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message-alert fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg ${type === 'error' ? 'bg-red-100 text-red-800 border border-red-300' : type === 'success' ? 'bg-green-100 text-green-800 border border-green-300' : 'bg-blue-100 text-blue-800 border border-blue-300'}`;
+            messageDiv.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : type === 'success' ? 'fa-check-circle' : 'fa-info-circle'} mr-2"></i>
+                    <span>${text}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            // Автоматически удаляем через 5 секунд
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 5000);
+        }
+        
+        // Автозаполнение номера телефона
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 0) {
+                if (value[0] === '7' || value[0] === '8') {
+                    value = value.substring(1);
+                }
+                
+                let formattedValue = '+7 (';
+                
+                if (value.length > 0) {
+                    formattedValue += value.substring(0, 3);
+                }
+                if (value.length > 3) {
+                    formattedValue += ') ' + value.substring(3, 6);
+                }
+                if (value.length > 6) {
+                    formattedValue += '-' + value.substring(6, 8);
+                }
+                if (value.length > 8) {
+                    formattedValue += '-' + value.substring(8, 10);
+                }
+                
+                e.target.value = formattedValue;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Туристическая фирма "Глобус"</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифтов как в гайдлайне -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Jomolhari шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Jomolhari&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'accent': '#2DCDD3', // Акцентный/Кнопки из гайдлайна
+                        'primary': '#FFFFFF', // Основной/Фон из гайдлайна
+                        'text': '#000000', // Акцентный/Текст из гайдлайна
+                    },
+                    fontFamily: {
+                        'jomolhari': ['Jomolhari', 'serif'], // Jomolhari для заголовков и интерфейса
+                        'inter': ['Inter', 'sans-serif'], // Inter для основного текста
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Кастомные классы для точного соответствия гайдлайну */
+        .heading-main {
+            font-family: 'Inter', sans-serif;
+            font-size: 24px;
+            color: #000000;
+        }
+        
+        .flight-info {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            color: #000000;
+        }
+        
+        .heading-jomolhari {
+            font-family: 'Jomolhari', serif;
+            font-size: 15px;
+            color: #000000;
+        }
+        
+        .text-jomolhari {
+            font-family: 'Jomolhari', serif;
+            font-size: 15px;
+            color: #000000;
+        }
+        
+        .button-jomolhari {
+            font-family: 'Jomolhari', serif;
+            font-size: 12px;
+            color: #000000;
+        }
+    </style>
+</head>
+<body class="bg-primary text-text font-inter">
+    <!-- Шапка сайта -->
+    <header class="sticky top-0 z-50 bg-primary shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center py-4">
+                <!-- Логотип - Jomolhari 15px -->
+                <div class="font-jomolhari text-2xl font-bold text-accent mb-4 md:mb-0 heading-jomolhari">
+                    ГЛОБУС
+                </div>
+                
+                <!-- Навигация -->
+                <nav class="mb-4 md:mb-0">
+                    <ul class="flex flex-wrap justify-center gap-4 md:gap-6">
+                        <li><a href="#home" class="font-medium hover:text-accent transition-colors font-inter">Главная</a></li>
+                        <li><a href="#tours" class="font-medium hover:text-accent transition-colors font-inter">Туры</a></li>
+                        <li><a href="#services" class="font-medium hover:text-accent transition-colors font-inter">Услуги</a></li>
+                        <li><a href="#reviews" class="font-medium hover:text-accent transition-colors font-inter">Отзывы</a></li>
+                        <li><a href="#about" class="font-medium hover:text-accent transition-colors font-inter">О компании</a></li>
+                        <li><a href="#contacts" class="font-medium hover:text-accent transition-colors font-inter">Контакты</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- Кнопки авторизации -->
+                <div class="flex gap-3">
+                    <button onclick="showLoginAlert()" 
+                            class="px-5 py-2 border-2 border-accent text-accent rounded-lg hover:bg-accent hover:text-white transition-all button-jomolhari">
+                        Вход
+                    </button>
+                    <button onclick="showRegisterAlert()" 
+                            class="px-5 py-2 bg-accent text-white rounded-lg hover:bg-opacity-90 transition-all shadow-md hover:shadow-lg button-jomolhari">
+                        Регистрация
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section id="home" class="relative bg-gradient-to-r from-gray-900 to-gray-800 text-white">
+        <div class="absolute inset-0 bg-cover bg-center opacity-50" 
+             style="background-image: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')"></div>
+        <div class="container mx-auto px-4 py-24 md:py-32 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <!-- Заголовок главной страницы - Inter 24px -->
+                <h1 class="font-inter text-3xl md:text-4xl lg:text-5xl font-bold mb-6 heading-main">
+                    Туристическая фирма "Глобус"
+                </h1>
+                <p class="text-xl md:text-2xl mb-10 font-inter">
+                    Комплексная организация отдыха для частных клиентов и корпоративных заказчиков
+                </p>
+                <button onclick="showTourAlert()" 
+                        class="font-jomolhari px-8 py-4 bg-accent text-white text-lg md:text-xl rounded-xl hover:bg-opacity-90 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 button-jomolhari">
+                    Подобрать тур
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Популярные направления -->
+    <section id="tours" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <!-- Заголовок - Jomolhari 15px -->
+            <h2 class="font-jomolhari text-2xl md:text-3xl text-center font-bold mb-12 md:mb-16 heading-jomolhari">
+                Популярные направления
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Тур 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <img src="https://avatars.mds.yandex.net/i?id=b1040ced01283d2f8d7e7b58c72d8e55e5c69075-16497014-images-thumbs&n=13"
+                         alt="Тур в Таиланд" 
+                         class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <!-- Название тура - Jomolhari 15px -->
+                        <h3 class="font-jomolhari text-xl font-bold mb-2 heading-jomolhari">Тайланд, Пхукет</h3>
+                        <p class="text-gray-600 mb-4 font-inter">7 ночей, все включено, вылет из Москвы</p>
+                        <div class="text-accent text-2xl font-bold mb-6 font-inter">от 65 000 ₽</div>
+                        <!-- Кнопка - Jomolhari 12px -->
+                        <button onclick="showBookingAlert('Тайланд, Пхукет')" 
+                                class="w-full font-jomolhari py-3 bg-accent text-white rounded-lg hover:bg-opacity-90 transition-colors button-jomolhari">
+                            Забронировать
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Тур 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <img src="https://cdn.tourprom.ru/site_media/images/upload/2025/12/19/newsphoto/tailand-ekskursii-1200x640-c-q85.webp"
+                         alt="Тур в Турцию" 
+                         class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-jomolhari text-xl font-bold mb-2 heading-jomolhari">Турция, Анталия</h3>
+                        <p class="text-gray-600 mb-4 font-inter">10 ночей, все включено, прямой перелет</p>
+                        <div class="text-accent text-2xl font-bold mb-6 font-inter">от 45 000 ₽</div>
+                        <button onclick="showBookingAlert('Турция, Анталия')" 
+                                class="w-full font-jomolhari py-3 bg-accent text-white rounded-lg hover:bg-opacity-90 transition-colors button-jomolhari">
+                            Забронировать
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Тур 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/253904022.jpg?k=b803ed5b2752f60b501d04e335f19051c6ebc393b8c0c0893ba85473d4ffd725&o="
+                         alt="Тур на Мальдивы"
+                         class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-jomolhari text-xl font-bold mb-2 heading-jomolhari">Мальдивы</h3>
+                        <p class="text-gray-600 mb-4 font-inter">8 ночей, бунгало над водой, полупансион</p>
+                        <div class="text-accent text-2xl font-bold mb-6 font-inter">от 120 000 ₽</div>
+                        <button onclick="showBookingAlert('Мальдивы')" 
+                                class="w-full font-jomolhari py-3 bg-accent text-white rounded-lg hover:bg-opacity-90 transition-colors button-jomolhari">
+                            Забронировать
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Пример информации о рейсе из гайдлайна -->
+            <div class="mt-16 bg-white p-6 rounded-2xl shadow-lg max-w-3xl mx-auto">
+                <h3 class="font-jomolhari text-xl font-bold mb-4 text-center heading-jomolhari">Информация о рейсе</h3>
+                
+                <!-- Блок как в гайдлайне: Аэрофлот 123 : Tolmacheva : 16.03.25 : 12:45 -->
+                <div class="text-center mb-6 flight-info">
+                    <div class="font-inter font-bold text-lg mb-2">Аэрофлот 123 : Tolmacheva : 16.03.25 : 12:45</div>
+                    <div class="text-sm text-gray-600 font-inter">Рейс : Аэропорт : Дата вылета : Время вылета</div>
+                </div>
+                
+                <!-- Альтернативный формат как в гайдлайне -->
+                <div class="text-center text-jomolhari">
+                    <div>Рейс - Аэрофлот 123 : Аэропорт - Толмачёво : Дата вылета - 16.03.25 : Время вылета - 12:45.</div>
+                </div>
+                
+                <!-- Пример кнопки "добавить в корзину" как в гайдлайне -->
+                <div class="text-center mt-6">
+                    <button class="px-6 py-2 bg-accent text-white rounded-lg font-jomolhari text-sm button-jomolhari">
+                        добавить в корзину
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <h2 class="font-jomolhari text-2xl md:text-3xl text-center font-bold mb-12 md:mb-16 heading-jomolhari">
+                Наши услуги
+            </h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Услуга 1 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-200 hover:border-accent hover:shadow-xl transition-all duration-300 text-center">
+                    <div class="text-5xl mb-6">✈️</div>
+                    <h3 class="font-jomolhari text-xl font-bold mb-4 heading-jomolhari">Авиабилеты</h3>
+                    <p class="text-gray-600 font-inter">Подбор и бронирование авиабилетов по лучшим ценам</p>
+                </div>
+                
+                <!-- Услуга 2 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-200 hover:border-accent hover:shadow-xl transition-all duration-300 text-center">
+                    <div class="text-5xl mb-6">🏨</div>
+                    <h3 class="font-jomolhari text-xl font-bold mb-4 heading-jomolhari">Отели</h3>
+                    <p class="text-gray-600 font-inter">Бронирование отелей по всему миру с выгодными условиями</p>
+                </div>
+                
+                <!-- Услуга 3 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-200 hover:border-accent hover:shadow-xl transition-all duration-300 text-center">
+                    <div class="text-5xl mb-6">🧳</div>
+                    <h3 class="font-jomolhari text-xl font-bold mb-4 heading-jomolhari">Турпакеты</h3>
+                    <p class="text-gray-600 font-inter">Готовые туры "все включено" с трансферами и страховкой</p>
+                </div>
+                
+                <!-- Услуга 4 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-200 hover:border-accent hover:shadow-xl transition-all duration-300 text-center">
+                    <div class="text-5xl mb-6">🛂</div>
+                    <h3 class="font-jomolhari text-xl font-bold mb-4 heading-jomolhari">Визы</h3>
+                    <p class="text-gray-600 font-inter">Помощь в оформлении виз в любые страны мира</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="font-jomolhari text-2xl md:text-3xl text-center font-bold mb-12 md:mb-16 heading-jomolhari">
+                Отзывы клиентов
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Отзыв 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold mr-4 font-inter">
+                            ИК
+                        </div>
+                        <div>
+                            <h4 class="font-jomolhari font-bold heading-jomolhari">Ирина К.</h4>
+                            <p class="text-sm text-gray-600 font-inter">Тур в Италию, октябрь 2024</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic font-inter">
+                        "Отличная организация поездки! Все прошло четко по плану. Особенно понравился личный кабинет."
+                    </p>
+                </div>
+                
+                <!-- Отзыв 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold mr-4 font-inter">
+                            АС
+                        </div>
+                        <div>
+                            <h4 class="font-jomolhari font-bold heading-jomolhari">Алексей С.</h4>
+                            <p class="text-sm text-gray-600 font-inter">Бизнес-тур в Германию, сентябрь 2024</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic font-inter">
+                        "Быстро подобрали оптимальный вариант по цене и времени. Удобный сервис бронирования через сайт."
+                    </p>
+                </div>
+                
+                <!-- Отзыв 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold mr-4 font-inter">
+                            МП
+                        </div>
+                        <div>
+                            <h4 class="font-jomolhari font-bold heading-jomolhari">Мария П.</h4>
+                            <p class="text-sm text-gray-600 font-inter">Отдых в ОАЭ, август 2024</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic font-inter">
+                        "Спасибо за прекрасный отдых! Менеджер ответила на все вопросы, подобрала лучший отель."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer id="contacts" class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Колонка 1 -->
+                <div>
+                    <h3 class="font-jomolhari text-2xl font-bold mb-6 heading-jomolhari">Туристическая фирма "Глобус"</h3>
+                    <p class="text-gray-300 mb-6 font-inter">
+                        Комплексная организация отдыха с 2010 года. Турпакеты, авиабилеты, отели, визы, страховки.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-accent transition-colors font-inter">
+                            VK
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-accent transition-colors font-inter">
+                            TG
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-accent transition-colors font-inter">
+                            WA
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Колонка 2 -->
+                <div>
+                    <h3 class="font-jomolhari text-xl font-bold mb-6 heading-jomolhari">Услуги</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-accent transition-colors font-inter">Подбор туров</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-accent transition-colors font-inter">Авиабилеты</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-accent transition-colors font-inter">Бронирование отелей</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-accent transition-colors font-inter">Оформление виз</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-accent transition-colors font-inter">Страхование</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Колонка 3 -->
+                <div>
+                    <h3 class="font-jomolhari text-xl font-bold mb-6 heading-jomolhari">Контакты</h3>
+                    <ul class="space-y-4 text-gray-300 font-inter">
+                        <li class="flex items-center">
+                            <span class="mr-3">📞</span> +7 (383) 123-45-67
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-3">✉️</span> info@globus-travel.ru
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-3">📍</span> г. Новосибирск, ул. Турфирменная, 15
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-3">🕒</span> Пн-Пт: 9:00-20:00, Сб-Вс: 10:00-18:00
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Копирайт -->
+            <div class="pt-8 border-t border-gray-800 text-center text-gray-400 font-inter">
+                <p class="mb-2">© 2025 Туристическая фирма "Глобус". Все права защищены.</p>
+                <p class="text-sm">
+                    ГБПОУ НСО «Новосибирский авиационный технический колледж имени Б.С. Галущака» | 
+                    Группа: ПР-24.103 | Тарасова П.Е.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Функции для демонстрации интерактивности
+        function showLoginAlert() {
+            alert('Личный кабинет клиента с отслеживанием заявок будет доступен после регистрации.\n\nВ полной версии система автоматически создаст задачу в CRM для менеджера.');
+        }
+        
+        function showRegisterAlert() {
+            alert('Регистрация открывает доступ к:\n- Личному кабинету\n- Отслеживанию статуса заявок\n- Истории заказов\n- Персонализированным предложениям');
+        }
+        
+        function showTourAlert() {
+            alert('Функция подбора тура автоматически:\n1. Проверяет наличие мест через API партнеров\n2. Создает заявку в CRM системе\n3. Назначает менеджера для сопровождения\n\nВремя ответа: от 2-3 часов до нескольких минут в сезон');
+        }
+        
+        function showBookingAlert(tourName) {
+            alert(`Бронирование тура "${tourName}"\n\nСистема автоматически:\n- Проверит наличие мест у операторов\n- Создаст заявку в CRM\n- Сформирует договор\n- Отправит уведомление менеджеру`);
+        }
+        
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата билета | Глобус - Туристическая фирма</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Шрифты из гайдлайна -->
+    <link href="https://fonts.googleapis.com/css2?family=Jomolhari&display=swap" rel="stylesheet">
+
+    <style>
+        /* Настройка шрифтов согласно гайдлайну */
+        * {
+            font-family: 'Jomolhari', serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Jomolhari', serif;
+            font-weight: normal;
+        }
+
+        .inter-font {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        /* Цвета согласно гайдлайну */
+        :root {
+            --accent-color: #2DCDD3;
+            --main-bg: #FFFFFF;
+            --text-color: #000000;
+        }
+
+        .btn-primary {
+            background-color: #2DCDD3;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #25b8be;
+        }
+
+        .bg-globe-primary {
+            background-color: #2DCDD3;
+        }
+
+        .text-globe-accent {
+            color: #2DCDD3;
+        }
+
+        .border-globe-accent {
+            border-color: #2DCDD3;
+        }
+
+        .focus\:ring-globe-accent:focus {
+            --tw-ring-color: rgba(45, 205, 211, 0.5);
+        }
+
+        /* Анимации */
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .animate-pulse-custom {
+            animation: pulse 2s infinite;
+        }
+
+        /* Стили для банковской карты */
+        .card-front,
+        .card-back {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card-container.flipped .card-front {
+            transform: rotateY(180deg);
+        }
+
+        .card-container.flipped .card-back {
+            transform: rotateY(0deg);
+        }
+
+        .card-front {
+            transform: rotateY(0deg);
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* Стили для индикатора безопасности */
+        .security-bar {
+            transition: width 0.5s ease;
+        }
+
+        /* Стили для индикатора загрузки оплаты */
+        .payment-loader {
+            display: none;
+        }
+
+        .payment-processing .payment-loader {
+            display: flex;
+        }
+
+        .payment-processing .payment-form {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-black inter-font">
+    <!-- Навигационная панель -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Логотип и название -->
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-globe-primary flex items-center justify-center">
+                    <i class="fas fa-globe-americas text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-black">ГЛОБУС</span>
+                <span class="text-gray-600 hidden md:inline">Туристическая фирма</span>
+            </div>
+
+            <!-- Навигационные ссылки -->
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-gray-700 hover:text-globe-accent font-medium">Главная</a>
+                <a href="tours.html" class="text-gray-700 hover:text-globe-accent font-medium">Туры</a>
+                <a href="flights.html" class="text-gray-700 hover:text-globe-accent font-medium">Авиабилеты</a>
+                <a href="personal-cabinet.html" class="text-gray-700 hover:text-globe-accent font-medium">Личный
+                    кабинет</a>
+            </div>
+
+            <!-- Кнопки действий -->
+            <div class="flex items-center space-x-4">
+                <div class="text-sm text-gray-600 hidden md:block">
+                    <i class="fas fa-shield-alt text-green-500 mr-1"></i>
+                    <span>Безопасная оплата</span>
+                </div>
+                <a href="personal-cabinet.html" class="text-globe-accent font-medium hover:text-black">
+                    <i class="fas fa-user mr-1"></i> Иван Иванов
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Индикатор процесса оплаты -->
+    <div class="bg-gradient-to-r from-blue-50 to-cyan-50 py-4">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex justify-between items-center">
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="w-10 h-10 rounded-full border-2 border-green-500 bg-green-500 text-white flex items-center justify-center mb-2">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-sm font-medium">Выбор рейса</span>
+                    </div>
+
+                    <div class="h-1 flex-1 bg-green-200 mx-2"></div>
+
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="w-10 h-10 rounded-full border-2 border-green-500 bg-green-500 text-white flex items-center justify-center mb-2">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-sm font-medium">Данные пассажиров</span>
+                    </div>
+
+                    <div class="h-1 flex-1 bg-green-200 mx-2"></div>
+
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="w-10 h-10 rounded-full border-2 border-green-500 bg-green-500 text-white flex items-center justify-center mb-2">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-sm font-medium">Выбор мест</span>
+                    </div>
+
+                    <div class="h-1 flex-1 bg-green-200 mx-2"></div>
+
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="w-10 h-10 rounded-full border-2 border-globe-accent bg-globe-primary text-white flex items-center justify-center mb-2 animate-pulse-custom">
+                            <span>4</span>
+                        </div>
+                        <span class="text-sm font-medium font-bold">Оплата</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Заголовок страницы -->
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-bold mb-4">Оплата авиабилета</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Завершите оформление бронирования. После оплаты система автоматически подтвердит места через API
+                партнеров.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Левая колонка: Форма оплаты -->
+            <div class="lg:col-span-2">
+                <!-- Информация о безопасности -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6 border border-green-200">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-lock text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Безопасная оплата</h3>
+                                <p class="text-gray-600 text-sm">Все данные защищены SSL-шифрованием</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png"
+                                class="h-8" alt="Mastercard">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/1280px-Visa_Inc._logo.svg.png"
+                                class="h-8" alt="Visa">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Mir-logo.SVG.svg/1280px-Mir-logo.SVG.svg.png"
+                                class="h-8" alt="МИР">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Форма оплаты -->
+                <div id="paymentForm" class="bg-white rounded-xl shadow-lg p-6 mb-8 border border-gray-200">
+                    <h2 class="text-2xl font-bold mb-6 text-globe-accent">Данные банковской карты</h2>
+
+                    <!-- 3D визуализация карты -->
+                    <div class="mb-8">
+                        <div class="card-container relative w-96 h-56 mx-auto" id="cardContainer">
+                            <!-- Лицевая сторона карты -->
+                            <div
+                                class="card-front absolute w-full h-full bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl p-6 text-white shadow-lg">
+                                <div class="flex justify-between items-start mb-8">
+                                    <div>
+                                        <div class="text-sm opacity-80">Номер карты</div>
+                                        <div class="text-xl font-mono tracking-wider" id="cardNumberDisplay">**** ****
+                                            **** ****</div>
+                                    </div>
+                                    <div class="w-12 h-8 bg-yellow-400 rounded"></div>
+                                </div>
+
+                                <div class="flex justify-between items-end">
+                                    <div>
+                                        <div class="text-sm opacity-80">Держатель карты</div>
+                                        <div class="text-lg font-medium" id="cardNameDisplay">IVAN IVANOV</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm opacity-80">Срок действия</div>
+                                        <div class="text-lg font-mono" id="cardExpiryDisplay">MM/YY</div>
+                                    </div>
+                                </div>
+
+                                <div class="absolute top-4 right-4">
+                                    <div class="text-xs opacity-70">Наведите для оборота</div>
+                                </div>
+                            </div>
+
+                            <!-- Обратная сторона карты -->
+                            <div
+                                class="card-back absolute w-full h-full bg-gradient-to-r from-gray-700 to-gray-900 rounded-xl p-6 text-white shadow-lg">
+                                <div class="h-10 bg-black mt-6 mb-4"></div>
+
+                                <div class="flex justify-end mb-4">
+                                    <div class="bg-white text-black px-4 py-1 rounded text-sm font-mono"
+                                        id="cardCvcDisplay">***</div>
+                                </div>
+
+                                <div class="text-xs opacity-70 text-center mt-2">
+                                    Для оплаты введите данные с лицевой стороны карты
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button id="flipCardBtn" class="text-globe-accent hover:text-black text-sm">
+                                <i class="fas fa-sync-alt mr-1"></i> Показать обратную сторону карты
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Форма ввода данных -->
+                    <form id="paymentDataForm" class="space-y-6">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Номер карты *</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="far fa-credit-card text-gray-400"></i>
+                                </div>
+                                <input type="text" id="cardNumber" maxlength="19"
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200 font-mono"
+                                    placeholder="0000 0000 0000 0000" data-input="card-number">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                    <i class="fab fa-cc-visa text-blue-600 text-xl hidden" id="visaIcon"></i>
+                                    <i class="fab fa-cc-mastercard text-red-600 text-xl hidden" id="mastercardIcon"></i>
+                                    <i class="fas fa-credit-card text-gray-400 text-xl hidden" id="genericCardIcon"></i>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-1">Введите 16-значный номер карты</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Срок действия *</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <select id="cardExpiryMonth"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200">
+                                        <option value="">Месяц</option>
+                                        <option value="01">01 - Январь</option>
+                                        <option value="02">02 - Февраль</option>
+                                        <option value="03">03 - Март</option>
+                                        <option value="04">04 - Апрель</option>
+                                        <option value="05">05 - Май</option>
+                                        <option value="06">06 - Июнь</option>
+                                        <option value="07">07 - Июль</option>
+                                        <option value="08">08 - Август</option>
+                                        <option value="09">09 - Сентябрь</option>
+                                        <option value="10">10 - Октябрь</option>
+                                        <option value="11">11 - Ноябрь</option>
+                                        <option value="12" selected>12 - Декабрь</option>
+                                    </select>
+
+                                    <select id="cardExpiryYear"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200">
+                                        <option value="">Год</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2026">2026</option>
+                                        <option value="2027">2027</option>
+                                        <option value="2028" selected>2028</option>
+                                        <option value="2029">2029</option>
+                                        <option value="2030">2030</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">CVV/CVC код *</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-lock text-gray-400"></i>
+                                    </div>
+                                    <input type="text" id="cardCvc" maxlength="3"
+                                        class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200 font-mono"
+                                        placeholder="123" data-input="card-cvc">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                        <button type="button" id="showCvcBtn" class="text-gray-400 hover:text-gray-600">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-500 mt-1">3 цифры на обороте карты</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Имя держателя карты *</label>
+                            <input type="text" id="cardName"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200 uppercase"
+                                placeholder="IVAN IVANOV" data-input="card-name">
+                        </div>
+
+                        <div class="pt-6 border-t border-gray-200">
+                            <label class="flex items-start">
+                                <input type="checkbox" id="saveCard"
+                                    class="h-4 w-4 text-globe-accent border-gray-300 rounded mt-1">
+                                <span class="ml-2 text-gray-700">
+                                    Сохранить карту для быстрых платежей в будущем (данные хранятся в зашифрованном
+                                    виде)
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="pt-6 border-t border-gray-200">
+                            <label class="flex items-start">
+                                <input type="checkbox" id="terms" required
+                                    class="h-4 w-4 text-globe-accent border-gray-300 rounded mt-1">
+                                <span class="ml-2 text-gray-700">
+                                    Я согласен с <a href="terms.html"
+                                        class="text-globe-accent hover:text-black font-medium">Условиями оплаты</a> и
+                                    даю согласие на обработку моих платежных данных в соответствии с <a
+                                        href="privacy.html"
+                                        class="text-globe-accent hover:text-black font-medium">Политикой
+                                        конфиденциальности</a> *
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Индикатор безопасности -->
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-700">Уровень безопасности:</span>
+                                <span class="text-sm font-medium text-green-600" id="securityLevel">Высокий</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div id="securityBar" class="h-full bg-green-500 security-bar" style="width: 90%"></div>
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>Низкий</span>
+                                <span>Средний</span>
+                                <span>Высокий</span>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Кнопка оплаты -->
+                    <div class="mt-8">
+                        <button id="payButton"
+                            class="w-full btn-primary text-white font-bold py-4 px-6 rounded-lg hover:shadow-lg transition duration-200 text-lg">
+                            <i class="fas fa-lock mr-2"></i> Оплатить <span id="totalAmount">20,100 ₽</span>
+                        </button>
+                        <p class="text-center text-gray-600 text-sm mt-3">
+                            Нажимая кнопку, вы подтверждаете бронирование и соглашаетесь с автоматическим созданием
+                            заявки в CRM
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Индикатор обработки оплаты -->
+                <div id="paymentLoader"
+                    class="payment-loader bg-white rounded-xl shadow-lg p-8 mb-8 border border-gray-200 flex flex-col items-center justify-center">
+                    <div
+                        class="w-20 h-20 border-4 border-globe-accent border-t-transparent rounded-full animate-spin mb-6">
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-globe-accent">Обработка платежа</h3>
+                    <p class="text-gray-600 text-center mb-6">
+                        Идет обработка вашего платежа. Пожалуйста, не закрывайте страницу.
+                    </p>
+
+                    <div class="w-full max-w-md">
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>Проверка карты</span>
+                            <span id="step1Status"><i class="fas fa-check text-green-500"></i> Завершено</span>
+                        </div>
+                        <div class="h-2 bg-gray-200 rounded-full mb-4">
+                            <div id="step1Bar" class="h-full bg-green-500 rounded-full" style="width: 100%"></div>
+                        </div>
+
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>Авторизация платежа</span>
+                            <span id="step2Status"><i class="fas fa-spinner fa-spin text-blue-500"></i>
+                                Выполняется</span>
+                        </div>
+                        <div class="h-2 bg-gray-200 rounded-full mb-4">
+                            <div id="step2Bar" class="h-full bg-blue-500 rounded-full security-bar" style="width: 60%">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>Подтверждение бронирования</span>
+                            <span id="step3Status"><i class="fas fa-clock text-gray-400"></i> Ожидание</span>
+                        </div>
+                        <div class="h-2 bg-gray-200 rounded-full mb-4">
+                            <div id="step3Bar" class="h-full bg-gray-300 rounded-full" style="width: 0%"></div>
+                        </div>
+
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>Создание документов</span>
+                            <span id="step4Status"><i class="fas fa-clock text-gray-400"></i> Ожидание</span>
+                        </div>
+                        <div class="h-2 bg-gray-200 rounded-full">
+                            <div id="step4Bar" class="h-full bg-gray-300 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Успешная оплата (скрыто) -->
+                <div id="paymentSuccess" class="bg-white rounded-xl shadow-lg p-8 mb-8 border border-gray-200 hidden">
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-check text-green-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-green-600">Оплата успешно завершена!</h3>
+                        <p class="text-gray-600 text-lg mb-6">
+                            Ваш билет забронирован и подтвержден через API партнеров.
+                        </p>
+
+                        <div class="bg-green-50 p-6 rounded-lg border border-green-200 mb-6">
+                            <div class="flex items-center justify-center mb-4">
+                                <i class="fas fa-bolt text-green-600 text-xl mr-2"></i>
+                                <span class="font-bold">Автоматическое бронирование выполнено</span>
+                            </div>
+                            <p class="text-gray-700 mb-2">
+                                Система "Глобус" автоматически создала заявку в CRM и подтвердила места у авиакомпании.
+                            </p>
+                            <p class="text-sm text-gray-600">
+                                Номер бронирования: <span class="font-bold">GL-2025-123456</span>
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <a href="personal-cabinet.html"
+                                class="btn-primary text-white font-bold py-3 px-6 rounded-lg hover:shadow-lg transition duration-200">
+                                <i class="fas fa-user-circle mr-2"></i> Перейти в личный кабинет
+                            </a>
+                            <button id="downloadTicketBtn"
+                                class="bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 px-6 rounded-lg transition duration-200">
+                                <i class="fas fa-download mr-2"></i> Скачать билет
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая колонка: Итоги и информация -->
+            <div class="lg:col-span-1">
+                <!-- Итоговая стоимость -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-8 sticky top-6">
+                    <h2 class="text-2xl font-bold mb-6 text-globe-accent">Детали оплаты</h2>
+
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Авиабилеты (2 пассажира):</span>
+                            <span class="font-medium">18 400 ₽</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Сбор авиакомпании:</span>
+                            <span class="font-medium">1 200 ₽</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Сервисный сбор:</span>
+                            <span class="font-medium">500 ₽</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Выбор мест:</span>
+                            <span class="font-medium">1 000 ₽</span>
+                        </div>
+
+                        <div class="border-t border-gray-300 pt-4">
+                            <div class="flex justify-between text-lg font-bold">
+                                <span>Итого к оплате:</span>
+                                <span>21 100 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Детали рейса -->
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <h3 class="font-bold mb-4 text-globe-accent">Детали рейса</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Рейс:</span>
+                                <span class="font-medium">SU-1234</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Маршрут:</span>
+                                <span class="font-medium">НСК → LED</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Дата:</span>
+                                <span class="font-medium">16.03.2025</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Вылет:</span>
+                                <span class="font-medium">12:45</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Прилет:</span>
+                                <span class="font-medium">15:05</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Пассажиры -->
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <h3 class="font-bold mb-4 text-globe-accent">Пассажиры</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                    <i class="fas fa-user text-blue-600 text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Иванов Иван Иванович</p>
+                                    <p class="text-xs text-gray-500">Место 12A</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center mr-3">
+                                    <i class="fas fa-user text-pink-600 text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Иванова Мария Ивановна</p>
+                                    <p class="text-xs text-gray-500">Место 12B</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Информация об оплате -->
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <div class="flex items-start mb-3">
+                            <div class="text-green-500 mr-3 mt-1">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium">Гарантия безопасности</p>
+                                <p class="text-xs text-gray-600">SSL-шифрование всех платежных данных</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="text-blue-500 mr-3 mt-1">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium">Мгновенное подтверждение</p>
+                                <p class="text-xs text-gray-600">Автоматическое бронирование через API</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Контакты поддержки -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="font-bold mb-4 text-globe-accent flex items-center">
+                        <i class="fas fa-headset mr-2"></i> Поддержка
+                    </h3>
+
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-sm font-medium mb-1">Телефон поддержки:</p>
+                            <a href="tel:+78001234567"
+                                class="text-lg font-bold text-globe-accent hover:text-black">8-800-123-45-67</a>
+                            <p class="text-xs text-gray-600 mt-1">Круглосуточно, бесплатно по России</p>
+                        </div>
+
+                        <div>
+                            <p class="text-sm font-medium mb-1">Электронная почта:</p>
+                            <a href="mailto:support@globus-travel.ru"
+                                class="text-globe-accent hover:text-black">support@globus-travel.ru</a>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <p class="text-sm text-gray-600">
+                                <i class="fas fa-info-circle mr-2 text-globe-accent"></i>
+                                В случае проблем с оплатой обратитесь в поддержку. Сохраните номер бронирования.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-globe-primary flex items-center justify-center">
+                            <i class="fas fa-globe-americas text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">ГЛОБУС</span>
+                    </div>
+                    <p class="text-gray-400">© 2025 Туристическая фирма "Глобус". Все права защищены.</p>
+                    <p class="text-gray-400 text-sm mt-1">Автоматическое бронирование через API партнеров</p>
+                </div>
+
+                <!-- Сертификаты безопасности -->
+                <div class="flex space-x-4">
+                    <div class="text-center">
+                        <div class="w-10 h-10 rounded-full bg-green-900 flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-lock text-white"></i>
+                        </div>
+                        <p class="text-xs text-gray-400">SSL защита</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-10 h-10 rounded-full bg-blue-900 flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-shield-alt text-white"></i>
+                        </div>
+                        <p class="text-xs text-gray-400">PCI DSS</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Дополнительная информация -->
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400 text-sm">
+                <p>Оплата производится через защищенное соединение. Данные карт не хранятся на наших серверах.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Элементы
+        const cardContainer = document.getElementById('cardContainer');
+        const flipCardBtn = document.getElementById('flipCardBtn');
+        const paymentForm = document.getElementById('paymentForm');
+        const paymentLoader = document.getElementById('paymentLoader');
+        const paymentSuccess = document.getElementById('paymentSuccess');
+        const payButton = document.getElementById('payButton');
+
+        // Элементы для отображения данных на карте
+        const cardNumberDisplay = document.getElementById('cardNumberDisplay');
+        const cardNameDisplay = document.getElementById('cardNameDisplay');
+        const cardExpiryDisplay = document.getElementById('cardExpiryDisplay');
+        const cardCvcDisplay = document.getElementById('cardCvcDisplay');
+
+        // Элементы ввода
+        const cardNumberInput = document.getElementById('cardNumber');
+        const cardNameInput = document.getElementById('cardName');
+        const cardExpiryMonth = document.getElementById('cardExpiryMonth');
+        const cardExpiryYear = document.getElementById('cardExpiryYear');
+        const cardCvcInput = document.getElementById('cardCvc');
+        const showCvcBtn = document.getElementById('showCvcBtn');
+
+        // Иконки платежных систем
+        const visaIcon = document.getElementById('visaIcon');
+        const mastercardIcon = document.getElementById('mastercardIcon');
+        const genericCardIcon = document.getElementById('genericCardIcon');
+
+        // Переворот карты
+        flipCardBtn.addEventListener('click', function () {
+            cardContainer.classList.toggle('flipped');
+            if (cardContainer.classList.contains('flipped')) {
+                flipCardBtn.innerHTML = '<i class="fas fa-undo mr-1"></i> Показать лицевую сторону';
+            } else {
+                flipCardBtn.innerHTML = '<i class="fas fa-sync-alt mr-1"></i> Показать обратную сторону';
+            }
+        });
+
+        // Обработка ввода номера карты
+        cardNumberInput.addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, '');
+
+            // Форматирование номера карты
+            let formattedValue = '';
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) {
+                    formattedValue += ' ';
+                }
+                formattedValue += value[i];
+            }
+
+            e.target.value = formattedValue.substring(0, 19);
+
+            // Обновление отображения на карте
+            if (value.length > 0) {
+                const visiblePart = formattedValue.substring(0, formattedValue.length - 4).replace(/\d/g, '*');
+                const lastFour = value.substring(value.length - 4);
+                cardNumberDisplay.textContent = visiblePart + ' ' + lastFour;
+            } else {
+                cardNumberDisplay.textContent = '**** **** **** ****';
+            }
+
+            // Определение типа карты
+            detectCardType(value);
+
+            // Обновление уровня безопасности
+            updateSecurityLevel();
+        });
+
+        // Определение типа карты по номеру
+        function detectCardType(cardNumber) {
+            // Скрываем все иконки
+            visaIcon.classList.add('hidden');
+            mastercardIcon.classList.add('hidden');
+            genericCardIcon.classList.add('hidden');
+
+            if (cardNumber.length === 0) return;
+
+            // Visa: начинается с 4
+            if (/^4/.test(cardNumber)) {
+                visaIcon.classList.remove('hidden');
+            }
+            // Mastercard: начинается с 51-55 или 2221-2720
+            else if (/^5[1-5]/.test(cardNumber) || /^2[2-7]/.test(cardNumber)) {
+                mastercardIcon.classList.remove('hidden');
+            }
+            // Другие карты
+            else {
+                genericCardIcon.classList.remove('hidden');
+            }
+        }
+
+        // Обработка ввода имени держателя
+        cardNameInput.addEventListener('input', function (e) {
+            cardNameDisplay.textContent = e.target.value.toUpperCase() || 'IVAN IVANOV';
+            updateSecurityLevel();
+        });
+
+        // Обработка срока действия
+        cardExpiryMonth.addEventListener('change', updateExpiryDisplay);
+        cardExpiryYear.addEventListener('change', updateExpiryDisplay);
+
+        function updateExpiryDisplay() {
+            const month = cardExpiryMonth.value || 'MM';
+            const year = cardExpiryYear.value ? cardExpiryYear.value.slice(-2) : 'YY';
+            cardExpiryDisplay.textContent = month + '/' + year;
+            updateSecurityLevel();
+        }
+
+        // Обработка CVV кода
+        cardCvcInput.addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, '');
+            e.target.value = value.substring(0, 3);
+            cardCvcDisplay.textContent = value.replace(/\d/g, '*') || '***';
+            updateSecurityLevel();
+        });
+
+        // Показать/скрыть CVV
+        let cvcVisible = false;
+        showCvcBtn.addEventListener('click', function () {
+            cvcVisible = !cvcVisible;
+            cardCvcInput.type = cvcVisible ? 'text' : 'password';
+            showCvcBtn.innerHTML = cvcVisible ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+        });
+
+        // Обновление уровня безопасности
+        function updateSecurityLevel() {
+            let securityScore = 0;
+            const maxScore = 5;
+
+            // Проверка номера карты (Luhn алгоритм)
+            const cardNumber = cardNumberInput.value.replace(/\s/g, '');
+            if (cardNumber.length === 16 && luhnCheck(cardNumber)) {
+                securityScore += 2;
+            } else if (cardNumber.length >= 13) {
+                securityScore += 1;
+            }
+
+            // Проверка срока действия
+            if (cardExpiryMonth.value && cardExpiryYear.value) {
+                const currentDate = new Date();
+                const expiryDate = new Date(parseInt(cardExpiryYear.value), parseInt(cardExpiryMonth.value) - 1);
+                if (expiryDate > currentDate) {
+                    securityScore += 1;
+                }
+            }
+
+            // Проверка CVV
+            if (cardCvcInput.value.length === 3) {
+                securityScore += 1;
+            }
+
+            // Проверка имени
+            if (cardNameInput.value.length >= 5) {
+                securityScore += 1;
+            }
+
+            // Обновление индикатора
+            const securityBar = document.getElementById('securityBar');
+            const securityLevel = document.getElementById('securityLevel');
+            const percentage = (securityScore / maxScore) * 100;
+
+            securityBar.style.width = percentage + '%';
+
+            if (percentage >= 80) {
+                securityBar.style.backgroundColor = '#10b981';
+                securityLevel.textContent = 'Высокий';
+                securityLevel.className = 'text-sm font-medium text-green-600';
+            } else if (percentage >= 50) {
+                securityBar.style.backgroundColor = '#f59e0b';
+                securityLevel.textContent = 'Средний';
+                securityLevel.className = 'text-sm font-medium text-yellow-600';
+            } else {
+                securityBar.style.backgroundColor = '#ef4444';
+                securityLevel.textContent = 'Низкий';
+                securityLevel.className = 'text-sm font-medium text-red-600';
+            }
+        }
+
+        // Алгоритм Луна для проверки номера карты
+        function luhnCheck(cardNumber) {
+            let sum = 0;
+            let isEven = false;
+
+            for (let i = cardNumber.length - 1; i >= 0; i--) {
+                let digit = parseInt(cardNumber.charAt(i));
+
+                if (isEven) {
+                    digit *= 2;
+                    if (digit > 9) {
+                        digit -= 9;
+                    }
+                }
+
+                sum += digit;
+                isEven = !isEven;
+            }
+
+            return (sum % 10) === 0;
+        }
+
+        // Обработка оплаты
+        payButton.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            // Проверка согласия с условиями
+            const termsCheckbox = document.getElementById('terms');
+            if (!termsCheckbox.checked) {
+                showMessage('Необходимо согласиться с условиями оплаты', 'error');
+                return;
+            }
+
+            // Валидация данных
+            let isValid = true;
+            const requiredFields = [
+                cardNumberInput,
+                cardNameInput,
+                cardCvcInput
+            ];
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('border-red-500');
+                } else {
+                    field.classList.remove('border-red-500');
+                }
+            });
+
+            if (!cardExpiryMonth.value || !cardExpiryYear.value) {
+                isValid = false;
+                cardExpiryMonth.classList.add('border-red-500');
+                cardExpiryYear.classList.add('border-red-500');
+            } else {
+                cardExpiryMonth.classList.remove('border-red-500');
+                cardExpiryYear.classList.remove('border-red-500');
+            }
+
+            if (!isValid) {
+                showMessage('Пожалуйста, заполните все обязательные поля', 'error');
+                return;
+            }
+
+            // Дополнительная валидация номера карты
+            const cardNumber = cardNumberInput.value.replace(/\s/g, '');
+            if (cardNumber.length < 13) {
+                showMessage('Номер карты должен содержать 13-16 цифр', 'error');
+                cardNumberInput.classList.add('border-red-500');
+                return;
+            }
+
+            // Запуск процесса оплаты
+            startPaymentProcess();
+        });
+
+        // Процесс оплаты
+        function startPaymentProcess() {
+            // Показываем индикатор загрузки
+            paymentForm.classList.add('payment-processing');
+            paymentLoader.style.display = 'block';
+
+            // Этап 1: Проверка карты (уже завершен)
+            setTimeout(() => {
+                document.getElementById('step2Status').innerHTML = '<i class="fas fa-check text-green-500"></i> Завершено';
+                document.getElementById('step2Bar').style.width = '100%';
+
+                // Этап 2: Авторизация платежа
+                setTimeout(() => {
+                    document.getElementById('step3Status').innerHTML = '<i class="fas fa-spinner fa-spin text-blue-500"></i> Выполняется';
+                    document.getElementById('step3Bar').style.width = '60%';
+                    document.getElementById('step3Bar').style.backgroundColor = '#3b82f6';
+
+                    // Этап 3: Подтверждение бронирования
+                    setTimeout(() => {
+                        document.getElementById('step3Status').innerHTML = '<i class="fas fa-check text-green-500"></i> Завершено';
+                        document.getElementById('step3Bar').style.width = '100%';
+                        document.getElementById('step3Bar').style.backgroundColor = '#10b981';
+
+                        // Этап 4: Создание документов
+                        setTimeout(() => {
+                            document.getElementById('step4Status').innerHTML = '<i class="fas fa-spinner fa-spin text-blue-500"></i> Выполняется';
+                            document.getElementById('step4Bar').style.width = '60%';
+                            document.getElementById('step4Bar').style.backgroundColor = '#3b82f6';
+
+                            // Завершение процесса
+                            setTimeout(() => {
+                                document.getElementById('step4Status').innerHTML = '<i class="fas fa-check text-green-500"></i> Завершено';
+                                document.getElementById('step4Bar').style.width = '100%';
+                                document.getElementById('step4Bar').style.backgroundColor = '#10b981';
+
+                                // Показываем успешный результат
+                                setTimeout(() => {
+                                    paymentLoader.style.display = 'none';
+                                    paymentSuccess.classList.remove('hidden');
+                                    paymentForm.classList.remove('payment-processing');
+
+                                    // Имитация создания заявки в CRM
+                                    console.log('Заявка создана в CRM системы "Глобус"');
+                                    console.log('Билеты подтверждены через API партнеров');
+                                    console.log('Уведомления отправлены клиенту');
+                                }, 1000);
+                            }, 2000);
+                        }, 1500);
+                    }, 2000);
+                }, 1500);
+            }, 1000);
+        }
+
+        // Скачивание билета
+        document.getElementById('downloadTicketBtn').addEventListener('click', function () {
+            showMessage('Функция скачивания билета имитируется. В реальной системе здесь был бы PDF файл.', 'info');
+
+            // Имитация скачивания
+            setTimeout(() => {
+                const link = document.createElement('a');
+                link.href = '#';
+                link.download = 'билет_GL-2025-123456.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showMessage('Билет успешно скачан', 'success');
+            }, 500);
+        });
+
+        // Функция показа сообщений
+        function showMessage(text, type) {
+            // Удаляем предыдущее сообщение, если есть
+            const existingMessage = document.querySelector('.message-alert');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+
+            // Создаем новое сообщение
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message-alert fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg ${type === 'error' ? 'bg-red-100 text-red-800 border border-red-300' : type === 'info' ? 'bg-blue-100 text-blue-800 border border-blue-300' : 'bg-green-100 text-green-800 border border-green-300'}`;
+            messageDiv.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : type === 'info' ? 'fa-info-circle' : 'fa-check-circle'} mr-2"></i>
+                    <span>${text}</span>
+                </div>
+            `;
+
+            document.body.appendChild(messageDiv);
+
+            // Автоматически удаляем через 5 секунд
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // Автозаполнение для демонстрации
+        document.addEventListener('DOMContentLoaded', function () {
+            // Автозаполнение для демо
+            setTimeout(() => {
+                cardNumberInput.value = '5555 5555 5555 4444';
+                cardNumberInput.dispatchEvent(new Event('input'));
+
+                cardNameInput.value = 'IVAN IVANOV';
+                cardNameInput.dispatchEvent(new Event('input'));
+
+                cardCvcInput.value = '123';
+                cardCvcInput.dispatchEvent(new Event('input'));
+
+                updateSecurityLevel();
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>

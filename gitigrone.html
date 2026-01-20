@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Файл .gitignore | Глобус - Туристическая фирма</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Шрифты из гайдлайна -->
+    <link href="https://fonts.googleapis.com/css2?family=Jomolhari&display=swap" rel="stylesheet">
+    <!-- Подсветка синтаксиса -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    
+    <style>
+        /* Настройка шрифтов согласно гайдлайну */
+        * {
+            font-family: 'Jomolhari', serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Jomolhari', serif;
+            font-weight: normal;
+        }
+        
+        .inter-font {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        /* Цвета согласно гайдлайну */
+        :root {
+            --accent-color: #2DCDD3;
+            --main-bg: #FFFFFF;
+            --text-color: #000000;
+        }
+        
+        .btn-primary {
+            background-color: #2DCDD3;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #25b8be;
+        }
+        
+        .bg-globe-primary {
+            background-color: #2DCDD3;
+        }
+        
+        .text-globe-accent {
+            color: #2DCDD3;
+        }
+        
+        .border-globe-accent {
+            border-color: #2DCDD3;
+        }
+        
+        .focus\:ring-globe-accent:focus {
+            --tw-ring-color: rgba(45, 205, 211, 0.5);
+        }
+        
+        /* Стили для подсветки кода */
+        .hljs {
+            background: #1e293b !important;
+            border-radius: 0.5rem;
+            padding: 1.5rem !important;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+        
+        .gitignore-comment {
+            color: #6b7280;
+            font-style: italic;
+        }
+        
+        .gitignore-pattern {
+            color: #f87171;
+        }
+        
+        .gitignore-section {
+            color: #60a5fa;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-black inter-font">
+    <!-- Навигационная панель -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Логотип и название -->
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-globe-primary flex items-center justify-center">
+                    <i class="fas fa-globe-americas text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-black">ГЛОБУС</span>
+                <span class="text-gray-600 hidden md:inline">Туристическая фирма</span>
+            </div>
+            
+            <!-- Навигационные ссылки -->
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-gray-700 hover:text-globe-accent font-medium">Главная</a>
+                <a href="login.html" class="text-gray-700 hover:text-globe-accent font-medium">Вход</a>
+                <a href="register.html" class="text-gray-700 hover:text-globe-accent font-medium">Регистрация</a>
+                <a href="project-structure.html" class="text-gray-700 hover:text-globe-accent font-medium">Структура проекта</a>
+                <a href="documentation.html" class="text-gray-700 hover:text-globe-accent font-medium">Документация</a>
+            </div>
+            
+            <!-- Кнопки действий -->
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="bg-gray-100 text-black px-4 py-2 rounded-lg font-medium hover:bg-gray-200 transition duration-200">
+                    <i class="fas fa-home mr-2"></i>На главную
+                </a>
+                <a href="#download" class="btn-primary text-white px-4 py-2 rounded-lg font-medium hover:shadow-lg transition duration-200">
+                    <i class="fas fa-download mr-2"></i>Скачать .gitignore
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Заголовок страницы -->
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-bold mb-4">Файл .gitignore для проекта "Глобус"</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Конфигурационный файл для исключения ненужных файлов из системы контроля версий Git
+            </p>
+        </div>
+
+        <!-- Информационная панель -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4">
+                        <i class="fas fa-shield-alt text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">Безопасность</h3>
+                </div>
+                <p class="text-gray-700">Защищает конфиденциальные данные: ключи API, пароли, настройки окружения</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                        <i class="fas fa-broom text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">Чистота репозитория</h3>
+                </div>
+                <p class="text-gray-700">Исключает временные файлы, кэш, зависимости и системные файлы</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mr-4">
+                        <i class="fas fa-code-branch text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">Совместимость</h3>
+                </div>
+                <p class="text-gray-700">Учитывает особенности разных ОС и сред разработки</p>
+            </div>
+        </div>
+
+        <!-- Основное содержимое -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Левая колонка: Навигация по разделам -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow-md p-6 sticky top-6">
+                    <h3 class="text-xl font-bold mb-4 text-globe-accent">Содержание файла</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#os-files" class="flex items-center text-gray-700 hover:text-globe-accent">
+                            <i class="fas fa-desktop mr-2 text-gray-400"></i>
+                            Файлы ОС
+                        </a></li>
+                        <li><a href="#ide-files" class="flex items-center text-gray-700 hover:text-globe-accent">
+                            <i class="fas fa-code mr-2 text-gray-400"></i>
+                            Среда разработки
+                        </a></li>
+                        <li><a href="#temp-files" class="flex items-center text-gray-700 hover:text-globe-accent">
+                            <i class="fas fa-clock mr-2 text-gray-400"></i>
+                            Временные файлы
+                        </a></li>
+                        <li><a href="#dependencies" class="flex items-center text-gray-700 hover:text-globe-accent">
+                            <i class="fas fa-box mr-2 text-gray-400"></i>
+                            Зависимости
+                        </a></li>
+                        <li><a href="#build-files" class="flex items-center text-gray-700 hover:text-globe-accent">
+                            <i class="fas fa-cogs mr-2 text-gray-400"></i>
+                            Сборка проекта
+                        </a></li>
+                        <li><a href="#env-files" class="flex items-center text-gray-700 hover:text-globe-accent">
+                            <i class="fas fa-key mr-2 text-gray-400"></i>
+                            Файлы окружения
+                        </a></li>
+                        <li><a href="#database" class="flex items-center text-gray-700 hover:text-globe-accent">
+                            <i class="fas fa-database mr-2 text-gray-400"></i>
+                            Базы данных
+                        </a></li>
+                    </ul>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <h4 class="font-bold mb-3">Быстрые действия</h4>
+                        <button onclick="copyToClipboard()" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded-lg mb-3 transition duration-200">
+                            <i class="far fa-copy mr-2"></i>Копировать код
+                        </button>
+                        <a href="#download" class="block w-full btn-primary text-white py-2 px-4 rounded-lg text-center hover:shadow-lg transition duration-200">
+                            <i class="fas fa-download mr-2"></i>Скачать файл
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая колонка: Код .gitignore -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <!-- Заголовок кода -->
+                    <div class="bg-gray-800 text-white px-6 py-4 flex justify-between items-center">
+                        <div class="flex items-center">
+                            <i class="fab fa-git-alt mr-3 text-xl"></i>
+                            <h3 class="text-lg font-bold">.gitignore</h3>
+                        </div>
+                        <div class="text-sm">
+                            <span id="lineCount">112 строк</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Сам код -->
+                    <div class="p-0 overflow-auto max-h-[600px]">
+                        <pre><code class="language-gitignore">
+# ===========================================
+# ФАЙЛ .gitignore для туристической фирмы "ГЛОБУС"
+# Версия 1.0 | Создано: 2025
+# ===========================================
+
+# ===========================================
+# ОПЕРАЦИОННЫЕ СИСТЕМЫ
+# ===========================================
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ===========================================
+# СРЕДЫ РАЗРАБОТКИ И IDE
+# ===========================================
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains IDE (WebStorm, PHPStorm и др.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Atom
+.atom/
+.symbols.json
+.cson
+
+# ===========================================
+# ВРЕМЕННЫЕ ФАЙЛЫ И КЭШ
+# ===========================================
+# Временные файлы редакторов
+*.tmp
+*.temp
+*.bak
+*.backup
+*.swp
+*~
+~*
+
+# Лог-файлы
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+
+# ===========================================
+# ЗАВИСИМОСТИ И ПАКЕТНЫЕ МЕНЕДЖЕРЫ
+# ===========================================
+# Node.js / npm
+node_modules/
+npm-debug.log*
+
+# Yarn
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# pnpm
+pnpm-lock.yaml
+node_modules/.pnpm-debug.log*
+
+# Bower
+bower_components/
+
+# Composer (для PHP бэкенда если будет)
+vendor/
+composer.lock
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+venv/
+env/
+
+# ===========================================
+# СБОРКА И АКТИВЫ ПРОЕКТА
+# ===========================================
+# Скомпилированные файлы CSS/JS
+dist/
+build/
+out/
+.cache/
+.next/
+.nuxt/
+.gatsby/
+.svelte-kit/
+
+# Минифицированные файлы
+*.min.css
+*.min.js
+
+# Карты источников
+*.css.map
+*.js.map
+*.sass.map
+*.scss.map
+*.less.map
+
+# Автогенерируемые файлы Tailwind
+*.generated.css
+
+# ===========================================
+# ФАЙЛЫ ОКРУЖЕНИЯ И КОНФИГУРАЦИИ
+# ===========================================
+# Файлы переменных окружения (НЕ КОММИТИТЬ!)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# Конфигурационные файлы с секретами
+config/secrets.yml
+config/credentials.yml.enc
+
+# ===========================================
+# БАЗЫ ДАННЫХ И ХРАНИЛИЩА
+# ===========================================
+# SQLite
+*.db
+*.sqlite
+*.sqlite3
+
+# Firebase
+.firebase/
+.firebaserc
+
+# Локальные файлы сессий
+sessions/
+
+# ===========================================
+# ДОКУМЕНТАЦИЯ И СБОРКИ
+# ===========================================
+# Сгенерированная документация
+docs/_build/
+docs/_static/
+docs/_templates/
+
+# Сборки для развертывания
+deploy/
+release/
+
+# ===========================================
+# ТЕСТЫ И КОНФИГУРАЦИИ ТЕСТИРОВАНИЯ
+# ===========================================
+# Отчеты о покрытии кода
+coverage/
+.nyc_output/
+
+# Результаты тестирования
+test-results/
+*.trx
+
+# ===========================================
+# СИСТЕМА КОНТРОЛЯ ВЕРСИЙ GIT
+# ===========================================
+# Временные файлы Git
+*.orig
+*.rej
+
+# ===========================================
+# ПРОЕКТ-СПЕЦИФИЧНЫЕ ИСКЛЮЧЕНИЯ ДЛЯ "ГЛОБУС"
+# ===========================================
+# Локальные копии данных партнеров (API)
+partner_data/
+api_cache/
+
+# Временные файлы импорта/экспорта
+temp_import/
+temp_export/
+
+# Локальные бэкапы
+backups/local/
+
+# Персональные настройки разработчиков
+personal_configs/
+
+# ===========================================
+# ДОПОЛНИТЕЛЬНЫЕ ИСКЛЮЧЕНИЯ
+# ===========================================
+# Файлы операционной системы
+[Tt]humbs.db
+*.stackdump
+
+# Файлы журналов сервера
+logs/
+*.log.*
+
+# Резервные копии
+*.bak
+*.backup*
+
+# Файлы пакетов
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# ===========================================
+# КОНЕЦ ФАЙЛА .gitignore
+# ===========================================
+                        </code></pre>
+                    </div>
+                </div>
+
+                <!-- Пояснения к файлу -->
+                <div class="mt-8">
+                    <h3 class="text-2xl font-bold mb-6 text-globe-accent">Пояснения к разделам</h3>
+                    
+                    <div class="space-y-6">
+                        <div id="os-files" class="bg-gray-50 p-6 rounded-lg">
+                            <h4 class="text-lg font-bold mb-2 flex items-center">
+                                <i class="fas fa-desktop mr-2 text-globe-accent"></i>
+                                Файлы операционных систем
+                            </h4>
+                            <p class="text-gray-700">Исключаются системные файлы, которые создаются macOS (.DS_Store), Windows (Thumbs.db) и Linux. Эти файлы не несут полезной информации для проекта и могут отличаться на разных компьютерах.</p>
+                        </div>
+                        
+                        <div id="ide-files" class="bg-gray-50 p-6 rounded-lg">
+                            <h4 class="text-lg font-bold mb-2 flex items-center">
+                                <i class="fas fa-code mr-2 text-globe-accent"></i>
+                                Файлы сред разработки
+                            </h4>
+                            <p class="text-gray-700">Каждый разработчик может использовать свою IDE (VS Code, WebStorm, Sublime Text и др.). Исключаются файлы конфигурации и кэша, которые индивидуальны для каждой среды разработки.</p>
+                        </div>
+                        
+                        <div id="env-files" class="bg-gray-50 p-6 rounded-lg">
+                            <h4 class="text-lg font-bold mb-2 flex items-center">
+                                <i class="fas fa-key mr-2 text-globe-accent"></i>
+                                Файлы окружения и секреты
+                            </h4>
+                            <p class="text-gray-700">Самый важный раздел! Файлы .env содержат чувствительные данные: API ключи, пароли, настройки подключения к базам данных. Никогда не коммитьте эти файлы в репозиторий.</p>
+                            <div class="mt-3 p-3 bg-red-50 border border-red-200 rounded">
+                                <p class="text-red-700 text-sm"><i class="fas fa-exclamation-triangle mr-2"></i><strong>Внимание:</strong> Проверьте, что файл .env добавлен в .gitignore перед первым коммитом!</p>
+                            </div>
+                        </div>
+                        
+                        <div id="project-specific" class="bg-gray-50 p-6 rounded-lg">
+                            <h4 class="text-lg font-bold mb-2 flex items-center">
+                                <i class="fas fa-suitcase mr-2 text-globe-accent"></i>
+                                Специфичные исключения для "Глобус"
+                            </h4>
+                            <p class="text-gray-700">Дополнительные исключения, специфичные для туристического проекта: кэш данных партнеров, временные файлы импорта/экспорта туров, локальные бэкапы данных о клиентах.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Секция загрузки -->
+                <div id="download" class="mt-10 bg-gradient-to-r from-blue-50 to-cyan-50 p-8 rounded-lg border border-blue-200">
+                    <h3 class="text-2xl font-bold mb-4 text-center text-globe-accent">Скачать файл .gitignore</h3>
+                    <p class="text-gray-700 mb-6 text-center">Готовый файл .gitignore для вашего проекта "Глобус"</p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="downloadGitignore()" class="btn-primary text-white font-bold py-3 px-6 rounded-lg hover:shadow-lg transition duration-200">
+                            <i class="fas fa-download mr-2"></i>Скачать .gitignore
+                        </button>
+                        <button onclick="copyToClipboard()" class="bg-gray-800 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-900 transition duration-200">
+                            <i class="far fa-copy mr-2"></i>Копировать в буфер
+                        </button>
+                    </div>
+                    
+                    <div class="mt-6 text-sm text-gray-600 text-center">
+                        <p><i class="fas fa-info-circle mr-2"></i>Поместите файл в корневую директорию вашего проекта</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-globe-primary flex items-center justify-center">
+                            <i class="fas fa-globe-americas text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">ГЛОБУС</span>
+                    </div>
+                    <p class="text-gray-400">© 2025 Туристическая фирма "Глобус". Все права защищены.</p>
+                    <p class="text-gray-400 text-sm mt-1">Разработка веб-интерфейса с применением принципов семантической разметки и адаптивного дизайна</p>
+                </div>
+                
+                <!-- Ссылки на другие страницы проекта -->
+                <div class="flex space-x-6">
+                    <a href="project-structure.html" class="text-gray-400 hover:text-white" title="Структура проекта">
+                        <i class="fas fa-folder-tree text-xl"></i>
+                    </a>
+                    <a href="documentation.html" class="text-gray-400 hover:text-white" title="Документация">
+                        <i class="fas fa-book text-xl"></i>
+                    </a>
+                    <a href="https://git-scm.com/doc" target="_blank" class="text-gray-400 hover:text-white" title="Документация Git">
+                        <i class="fab fa-git-alt text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Дополнительная информация -->
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400 text-sm">
+                <p>Данный файл .gitignore подготовлен специально для проекта туристической фирмы "Глобус" и включает все необходимые исключения для веб-разработки.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Функция копирования кода в буфер обмена
+        function copyToClipboard() {
+            const codeElement = document.querySelector('code.language-gitignore');
+            const textToCopy = codeElement.textContent;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showMessage('Код .gitignore скопирован в буфер обмена!', 'success');
+            }).catch(err => {
+                showMessage('Ошибка при копировании: ' + err, 'error');
+            });
+        }
+        
+        // Функция скачивания файла .gitignore
+        function downloadGitignore() {
+            const codeElement = document.querySelector('code.language-gitignore');
+            const content = codeElement.textContent;
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '.gitignore';
+            document.body.appendChild(a);
+            a.click();
+            
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showMessage('Файл .gitignore успешно скачан!', 'success');
+            }, 100);
+        }
+        
+        // Функция показа сообщений
+        function showMessage(text, type) {
+            // Удаляем предыдущее сообщение, если есть
+            const existingMessage = document.querySelector('.message-alert');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            // Создаем новое сообщение
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message-alert fixed bottom-4 right-4 z-50 p-4 rounded-lg shadow-lg ${type === 'error' ? 'bg-red-100 text-red-800 border border-red-300' : 'bg-green-100 text-green-800 border border-green-300'}`;
+            messageDiv.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'} mr-2"></i>
+                    <span>${text}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            // Автоматически удаляем через 3 секунды
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 3000);
+        }
+        
+        // Подсчет строк в файле
+        document.addEventListener('DOMContentLoaded', function() {
+            const codeElement = document.querySelector('code.language-gitignore');
+            const lineCount = codeElement.textContent.split('\n').length;
+            document.getElementById('lineCount').textContent = `${lineCount} строк`;
+        });
+        
+        // Плавная прокрутка к якорям
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

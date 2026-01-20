@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | Глобус - Туристическая фирма</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Шрифты из гайдлайна -->
+    <link href="https://fonts.googleapis.com/css2?family=Jomolhari&display=swap" rel="stylesheet">
+    <style>
+        /* Настройка шрифтов согласно гайдлайну */
+        * {
+            font-family: 'Jomolhari', serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Jomolhari', serif;
+            font-weight: normal;
+        }
+        
+        .inter-font {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        /* Цвета согласно гайдлайну */
+        :root {
+            --accent-color: #2DCDD3;
+            --main-bg: #FFFFFF;
+            --text-color: #000000;
+        }
+        
+        .btn-primary {
+            background-color: #2DCDD3;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #25b8be;
+        }
+        
+        .bg-globe-primary {
+            background-color: #2DCDD3;
+        }
+        
+        .text-globe-accent {
+            color: #2DCDD3;
+        }
+        
+        .border-globe-accent {
+            border-color: #2DCDD3;
+        }
+        
+        .focus\:ring-globe-accent:focus {
+            --tw-ring-color: rgba(45, 205, 211, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-white text-black inter-font">
+    <!-- Навигационная панель -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Логотип и название -->
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-globe-primary flex items-center justify-center">
+                    <i class="fas fa-globe-americas text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-black">ГЛОБУС</span>
+                <span class="text-gray-600 hidden md:inline">Туристическая фирма</span>
+            </div>
+            
+            <!-- Навигационные ссылки -->
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-gray-700 hover:text-globe-accent font-medium">Главная</a>
+                <a href="services.html" class="text-gray-700 hover:text-globe-accent font-medium">Услуги</a>
+                <a href="tours.html" class="text-gray-700 hover:text-globe-accent font-medium">Туры</a>
+                <a href="about.html" class="text-gray-700 hover:text-globe-accent font-medium">О компании</a>
+                <a href="contacts.html" class="text-gray-700 hover:text-globe-accent font-medium">Контакты</a>
+            </div>
+            
+            <!-- Кнопки действий -->
+            <div class="flex items-center space-x-4">
+                <a href="register.html" class="text-globe-accent font-medium hover:text-black hidden md:inline">Регистрация</a>
+                <a href="index.html" class="bg-gray-100 text-black px-4 py-2 rounded-lg font-medium hover:bg-gray-200 transition duration-200">
+                    <i class="fas fa-home mr-2"></i>На главную
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="min-h-screen flex flex-col md:flex-row">
+        <!-- Левая часть с информацией о компании -->
+        <div class="md:w-1/2 bg-gradient-to-br from-blue-50 to-cyan-50 p-8 md:p-12 flex flex-col justify-center">
+            <div class="max-w-lg mx-auto">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Добро пожаловать в "Глобус"</h1>
+                <p class="text-xl mb-8 text-gray-700">Войдите в личный кабинет для доступа к вашим бронированиям, персонализированным предложениям и управлению поездками.</p>
+                
+                <!-- Информационные блоки о возможностях личного кабинета -->
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="bg-globe-primary rounded-full p-3 mr-4">
+                            <i class="fas fa-suitcase-rolling text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl mb-1">Мои бронирования</h3>
+                            <p class="text-gray-700">Отслеживайте статусы ваших заказов в реальном времени</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-green-500 rounded-full p-3 mr-4">
+                            <i class="fas fa-heart text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl mb-1">Избранное</h3>
+                            <p class="text-gray-700">Сохраняйте понравившиеся туры для быстрого доступа</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-purple-500 rounded-full p-3 mr-4">
+                            <i class="fas fa-bell text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl mb-1">Уведомления</h3>
+                            <p class="text-gray-700">Получайте напоминания об оплате, вылетах и изменениях</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-4 bg-white rounded-lg border border-gray-200 shadow-sm">
+                        <h3 class="font-bold text-lg mb-2 text-globe-accent">Цифровая трансформация "Глобуса"</h3>
+                        <p class="text-gray-700">Мы внедрили единую информационную систему для быстрого обслуживания, автоматического бронирования через API партнеров и мгновенного создания заявок в CRM.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правая часть с формой входа -->
+        <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+            <div class="max-w-md mx-auto w-full">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-black">Вход в личный кабинет</h2>
+                    <p class="text-gray-600 mt-2">Введите данные для входа в систему</p>
+                </div>
+                
+                <!-- Форма входа -->
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label for="email" class="block text-gray-700 font-medium mb-2">Электронная почта</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-envelope text-gray-400"></i>
+                            </div>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email"
+                                required
+                                class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200"
+                                placeholder="ваш_email@example.com"
+                            >
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="password" class="block text-gray-700 font-medium">Пароль</label>
+                            <a href="forgot-password.html" class="text-sm text-globe-accent hover:text-black font-medium">Забыли пароль?</a>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-lock text-gray-400"></i>
+                            </div>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password"
+                                required
+                                class="w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-globe-accent focus:border-globe-accent transition duration-200"
+                                placeholder="Введите пароль"
+                            >
+                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                <button type="button" id="togglePassword" class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <input 
+                            type="checkbox" 
+                            id="remember" 
+                            name="remember"
+                            class="h-4 w-4 text-globe-accent border-gray-300 rounded focus:ring-globe-accent"
+                        >
+                        <label for="remember" class="ml-2 block text-gray-700">
+                            Запомнить меня
+                        </label>
+                    </div>
+                    
+                    <button 
+                        type="submit"
+                        class="w-full btn-primary text-white font-bold py-3 px-4 rounded-lg hover:shadow-lg transition duration-200"
+                    >
+                        <i class="fas fa-sign-in-alt mr-2"></i>Войти в личный кабинет
+                    </button>
+                    
+                    <div class="relative my-6">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-4 bg-white text-gray-500">Или войдите через</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Социальные сети согласно Site Map -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <button 
+                            type="button"
+                            class="flex items-center justify-center py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-200"
+                        >
+                            <i class="fab fa-vk text-blue-500 mr-2"></i>
+                            <span class="hidden sm:inline">ВКонтакте</span>
+                        </button>
+                        <button 
+                            type="button"
+                            class="flex items-center justify-center py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-200"
+                        >
+                            <i class="fab fa-whatsapp text-green-500 mr-2"></i>
+                            <span class="hidden sm:inline">WhatsApp</span>
+                        </button>
+                        <button 
+                            type="button"
+                            class="flex items-center justify-center py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-200"
+                        >
+                            <i class="fab fa-telegram text-blue-400 mr-2"></i>
+                            <span class="hidden sm:inline">Telegram</span>
+                        </button>
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <p class="text-gray-600">
+                            Еще нет аккаунта? 
+                            <a href="register.html" class="text-globe-accent font-medium hover:text-black">Зарегистрируйтесь</a>
+                        </p>
+                    </div>
+                </form>
+                
+                <!-- Информация о системе -->
+                <div class="mt-10 p-4 bg-blue-50 rounded-lg border border-blue-100">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-cogs text-globe-accent text-xl"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium text-black">Единая информационная система "Глобус"</h3>
+                            <div class="mt-2 text-sm text-gray-700">
+                                <p>После входа вы получите доступ к автоматизированным процессам бронирования, интеграции с API партнеров и управлению документами в едином профиле.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-globe-primary flex items-center justify-center">
+                            <i class="fas fa-globe-americas text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">ГЛОБУС</span>
+                    </div>
+                    <p class="text-gray-400">© 2025 Туристическая фирма "Глобус". Все права защищены.</p>
+                    <p class="text-gray-400 text-sm mt-1">Комплексная организация отдыха для частных клиентов и корпоративных заказчиков</p>
+                </div>
+                
+                <!-- Соцсети согласно Site Map -->
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white" title="ВКонтакте">
+                        <i class="fab fa-vk text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white" title="WhatsApp">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white" title="Telegram">
+                        <i class="fab fa-telegram text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Дополнительная информация -->
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400 text-sm">
+                <p>Туристическая фирма "Глобус" специализируется на формировании и продаже турпакетов (перелет, проживание, трансфер, страховка), а также предоставлении отдельных услуг: бронировании отелей, оформлении виз и продаже авиабилетов.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Переключение видимости пароля
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        // Обработка формы входа
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            // Простая валидация
+            if (!email || !password) {
+                showMessage('Пожалуйста, заполните все поля', 'error');
+                return;
+            }
+            
+            // Эмуляция отправки данных на сервер
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Выполняется вход...';
+            submitBtn.disabled = true;
+            
+            // Эмуляция задержки сети (имитация интеграции с CRM)
+            setTimeout(() => {
+                // В реальном приложении здесь был бы запрос к серверу
+                console.log('Данные для входа в CRM "Глобус":', { email, password, remember });
+                
+                // Успешный вход
+                showMessage('Вход выполнен успешно! Перенаправляем в личный кабинет...', 'success');
+                
+                // Сброс состояния кнопки
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // В реальном приложении здесь было бы перенаправление
+                setTimeout(() => {
+                    window.location.href = 'personal-cabinet.html';
+                }, 1500);
+            }, 2000);
+        });
+        
+        // Вход через соцсети
+        document.querySelectorAll('button[type="button"]').forEach(btn => {
+            if (btn.textContent.includes('ВКонтакте') || btn.textContent.includes('WhatsApp') || btn.textContent.includes('Telegram')) {
+                btn.addEventListener('click', function() {
+                    const provider = this.textContent.trim() || this.querySelector('i').className.match(/fa-(vk|whatsapp|telegram)/)[1];
+                    showMessage(`Имитация входа через ${provider}. Интеграция с мессенджерами создает задачи для менеджеров в CRM.`, 'info');
+                });
+            }
+        });
+        
+        // Функция показа сообщений
+        function showMessage(text, type) {
+            // Удаляем предыдущее сообщение, если есть
+            const existingMessage = document.querySelector('.message-alert');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            // Создаем новое сообщение
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message-alert fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg ${type === 'error' ? 'bg-red-100 text-red-800 border border-red-300' : type === 'success' ? 'bg-green-100 text-green-800 border border-green-300' : 'bg-blue-100 text-blue-800 border border-blue-300'}`;
+            messageDiv.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : type === 'success' ? 'fa-check-circle' : 'fa-info-circle'} mr-2"></i>
+                    <span>${text}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            // Автоматически удаляем через 5 секунд
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
